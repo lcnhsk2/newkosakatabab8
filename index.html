@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK2 BAB 8</title>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.6.0/dist/hanzi-writer.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary: #4CC9F0;
+            --secondary: #72EFDD;
+            --accent: #F9C74F;
+            --success: #72EFDD;
+            --error: #F94144;
+            --dark: #1D3557;
+            --light: #F8F9FA;
+            --shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid var(--primary);
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px dashed var(--accent);
+            position: relative;
+        }
+        header::after {
+            content: "✨";
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.2rem;
+            color: var(--dark);
+            text-shadow: 2px 2px 0 var(--accent), 4px 4px 0 rgba(0,0,0,0.1);
+            margin: 10px 0;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .menu-btn {
+            background: linear-gradient(145deg, var(--primary), #3a86ff);
+            border: none;
+            color: white;
+            padding: 25px 15px;
+            font-size: 1.4rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            text-align: center;
+            font-weight: bold;
+            font-family: 'Fredoka One', cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-btn::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            transition: all 0.5s;
+        }
+        .menu-btn:hover::before {
+            transform: rotate(45deg) scale(1.2);
+        }
+        .menu-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(145deg, #3a86ff, var(--primary));
+        }
+        .menu-btn:active {
+            transform: translateY(2px);
+        }
+        .menu-btn i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.7);
+        }
+        .exercise-section {
+            display: none;
+            animation: fadeIn 0.6s ease;
+            padding: 15px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary);
+            position: relative;
+        }
+        .exercise-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 var(--accent);
+        }
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--error);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            z-index: 10;
+            font-weight: bold;
+        }
+        .back-btn:hover {
+            background: #d62828;
+            transform: scale(1.1) rotate(5deg);
+        }
+        .score-display {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: var(--dark);
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+        .trace-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 25px;
+            border: 3px dashed var(--accent);
+        }
+        #writer-target {
+            width: 95%;
+            max-width: 400px;
+            height: 400px;
+            background: white;
+            border-radius: 20px;
+            border: 3px solid var(--primary);
+            margin: 15px auto;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+        }
+        .character-info {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .character-display {
+            font-size: 5rem;
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-weight: bold;
+            color: var(--dark);
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.7);
+            margin: 10px 0;
+        }
+        .pinyin {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 5px 0;
+            letter-spacing: 2px;
+        }
+        .meaning {
+            font-size: 1.6rem;
+            color: var(--dark);
+            background: var(--accent);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            font-weight: bold;
+            font-family: 'Fredoka One', cursive;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            background: #3a86ff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        .btn:active {
+            transform: translateY(1px);
+        }
+        .btn-success {
+            background: var(--success) !important;
+            color: var(--dark) !important;
+        }
+        .btn-error {
+            background: var(--error) !important;
+        }
+        .btn-accent {
+            background: var(--accent) !important;
+            color: var(--dark) !important;
+        }
+        .match-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 20px 0;
+        }
+        @media (min-width: 768px) {
+            .match-container {
+                flex-direction: row;
+            }
+        }
+        .match-column {
+            flex: 1;
+            background: rgba(114, 239, 221, 0.2);
+            padding: 20px;
+            border-radius: 25px;
+            min-height: 400px;
+            border: 3px solid var(--secondary);
+        }
+        .match-column h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-family: 'Fredoka One', cursive;
+            text-shadow: 1px 1px 0 white;
+        }
+        .draggable {
+            background: white;
+            border: 2px solid var(--primary);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 18px;
+            cursor: grab;
+            transition: all 0.2s;
+            font-size: 1.8rem;
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .draggable.indonesian {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.5rem;
+            background: rgba(249, 199, 79, 0.3);
+            border-color: var(--accent);
+        }
+        .draggable.dragging {
+            opacity: 0.8;
+            transform: scale(1.05);
+            cursor: grabbing;
+        }
+        .draggable.correct {
+            background: rgba(114, 239, 221, 0.7) !important;
+            border-color: var(--success) !important;
+            animation: pulse 0.5s;
+        }
+        .draggable.incorrect {
+            background: rgba(249, 65, 68, 0.3) !important;
+            border-color: var(--error) !important;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .dropzone {
+            min-height: 70px;
+            border: 2px dashed var(--primary);
+            border-radius: 18px;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+        .dropzone.drag-over {
+            background: rgba(76, 201, 240, 0.2);
+            border-color: var(--secondary);
+        }
+        .mc-container {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+            border: 4px solid var(--primary);
+        }
+        .question {
+            font-size: 3.5rem;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--dark);
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 var(--accent);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .option {
+            background: white;
+            border: 3px solid var(--primary);
+            padding: 20px;
+            border-radius: 22px;
+            text-align: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Comic Neue', cursive;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .option.hanzi {
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-size: 2.5rem;
+        }
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.3);
+            background: rgba(76, 201, 240, 0.15);
+        }
+        .option.selected {
+            background: rgba(249, 199, 79, 0.5);
+            border-color: var(--accent);
+            transform: scale(1.03);
+        }
+        .option.correct {
+            background: rgba(114, 239, 221, 0.7);
+            border-color: var(--success);
+            animation: pulse 0.5s;
+        }
+        .option.incorrect {
+            background: rgba(249, 65, 68, 0.4);
+            border-color: var(--error);
+        }
+        .typing-container {
+            max-width: 700px;
+            margin: 30px auto;
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            border: 4px solid var(--accent);
+        }
+        .typing-question {
+            font-size: 2.8rem;
+            margin: 25px 0;
+            color: var(--dark);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Comic Neue', cursive;
+            font-weight: bold;
+        }
+        #hanzi-input {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            font-size: 2.5rem;
+            text-align: center;
+            border: 4px solid var(--primary);
+            border-radius: 25px;
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-weight: bold;
+            background: white;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+        }
+        #hanzi-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(114, 239, 221, 0.5);
+        }
+        .cloze-container {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            margin: 25px 0;
+            line-height: 2.4;
+            font-size: 1.8rem;
+            border: 4px solid var(--secondary);
+            box-shadow: var(--shadow);
+        }
+        .cloze-text {
+            margin-bottom: 25px;
+            font-family: 'Comic Neue', cursive;
+            min-height: 250px;
+        }
+        .cloze-blank {
+            display: inline-block;
+            min-width: 120px;
+            margin: 0 8px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 4px dashed var(--accent);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            min-height: 60px;
+            transition: all 0.3s;
+        }
+        .cloze-blank.highlight {
+            background: rgba(76, 201, 240, 0.3);
+            transform: scale(1.05);
+        }
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 3px dashed var(--primary);
+        }
+        .bank-word {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: grab;
+            transition: all 0.3s;
+            font-size: 1.8rem;
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-weight: bold;
+            border: 3px solid var(--primary);
+            box-shadow: var(--shadow);
+            min-width: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .bank-word.indonesian {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.4rem;
+            background: rgba(249, 199, 79, 0.5);
+            border-color: var(--accent);
+        }
+        .bank-word.dragging {
+            opacity: 0.8;
+            transform: scale(1.1);
+            cursor: grabbing;
+        }
+        .bank-word.correct {
+            background: rgba(114, 239, 221, 0.7);
+            border-color: var(--success);
+            animation: pulse 0.5s;
+        }
+        .audio-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .audio-btn {
+            background: linear-gradient(145deg, #9d4edd, #7209b7);
+            color: white;
+            border: none;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            font-size: 2.5rem;
+            margin: 25px auto;
+            cursor: pointer;
+            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Fredoka One', cursive;
+            font-weight: bold;
+        }
+        .audio-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+        .audio-btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            animation: rotate 4s linear infinite;
+        }
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        .word-display {
+            font-size: 3.8rem;
+            margin: 25px 0;
+            color: var(--dark);
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(157, 78, 221, 0.7);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .feedback {
+            text-align: center;
+            margin: 25px 0;
+            min-height: 40px;
+            font-weight: bold;
+            font-size: 2.2rem;
+            padding: 15px;
+            border-radius: 20px;
+            font-family: 'Fredoka One', cursive;
+        }
+        .feedback.success {
+            background: rgba(114, 239, 221, 0.5);
+            color: var(--dark);
+            border: 3px solid var(--success);
+        }
+        .feedback.error {
+            background: rgba(249, 65, 68, 0.3);
+            color: white;
+            border: 3px solid var(--error);
+        }
+        .progress {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.8rem;
+            color: var(--dark);
+            font-weight: bold;
+            font-family: 'Fredoka One', cursive;
+        }
+        .hidden {
+            display: none;
+        }
+        .final-score {
+            text-align: center;
+            padding: 30px;
+            font-size: 3rem;
+            font-family: 'Fredoka One', cursive;
+            color: var(--dark);
+            background: var(--accent);
+            border-radius: 25px;
+            margin: 25px 0;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.8s ease;
+        }
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 3.5rem;
+        }
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-container {
+                flex-direction: column;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .exercise-title {
+                font-size: 2rem;
+            }
+            .question, .word-display, .typing-question {
+                font-size: 2.2rem;
+            }
+            .character-display {
+                font-size: 3.5rem;
+            }
+            .pinyin {
+                font-size: 1.4rem;
+            }
+            .cloze-container {
+                font-size: 1.4rem;
+                line-height: 1.8;
+            }
+            .bank-word {
+                font-size: 1.4rem;
+                padding: 10px 15px;
+            }
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn hidden" id="back-btn">🏠</button>
+        <div class="score-display hidden" id="score-display">Score: 0</div>
+        
+        <!-- Main Menu -->
+        <div id="main-menu">
+            <header>
+                <h1>🎮 HSK2 BAB 8</h1>
+                <h2>by lcnpalembang-08994477998</h2>
+
+                <p class="subtitle">Latihan Kosakata Bab 8</p>
+            </header>
+            
+            <div class="menu-grid">
+                <button class="menu-btn" data-menu="1">
+                    <div>✍️</div>
+                    Hanzi Tracing<br><small>Practice writing characters</small>
+                </button>
+                <button class="menu-btn" data-menu="2">
+                    <div>🔗</div>
+                    Match Maker<br><small>Drag & drop matching</small>
+                </button>
+                <button class="menu-btn" data-menu="3">
+                    <div>❓</div>
+                    Hanzi → Meaning<br><small>Multiple choice</small>
+                </button>
+                <button class="menu-btn" data-menu="4">
+                    <div>⌨️</div>
+                    Meaning → Hanzi<br><small>Type the characters</small>
+                </button>
+                <button class="menu-btn" data-menu="5">
+                    <div>📖</div>
+                    Story Builder<br><small>Complete the story</small>
+                </button>
+                <button class="menu-btn" data-menu="6">
+                    <div>🎧</div>
+                    Listening Fun<br><small>Listen & choose meaning</small>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu 1: Hanzi Tracing -->
+        <div id="menu1" class="exercise-section">
+            <div class="exercise-header">
+                <h2 class="exercise-title">✍️ Hanzi Tracing</h2>
+                <p>Follow the stroke order to write characters correctly!</p>
+            </div>
+            
+            <div class="trace-container">
+                <div class="character-info">
+                    <div class="character-display" id="current-trace-character">再</div>
+                    <div class="pinyin" id="current-pinyin">zài</div>
+                    <div class="meaning" id="current-meaning">again</div>
+                </div>
+                <div id="writer-target"></div>
+                <div class="progress" id="trace-progress">Character 1 of 20</div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn" id="reset-trace">↺ Reset</button>
+                <button class="btn" id="next-trace">Next Character →</button>
+            </div>
+        </div>
+        
+        <!-- Menu 2: Matching Exercise -->
+        <div id="menu2" class="exercise-section">
+            <div class="exercise-header">
+                <h2 class="exercise-title">🔗 Match Maker</h2>
+                <p>Drag Chinese characters to their Indonesian meanings</p>
+            </div>
+            
+            <div class="score-display" id="match-score">Score: 0</div>
+            
+            <div class="match-container">
+                <div class="match-column">
+                    <h3>Chinese Characters</h3>
+                    <div id="hanzi-bank"></div>
+                </div>
+                <div class="match-column">
+                    <h3>Indonesian Meanings</h3>
+                    <div id="meaning-targets"></div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-accent" id="check-matching">Check Answers</button>
+                <button class="btn" id="reset-matching">↺ Reset</button>
+            </div>
+            
+            <div class="feedback" id="matching-feedback"></div>
+            <div class="final-score hidden" id="match-final-score"></div>
+        </div>
+        
+        <!-- Menu 3: Multiple Choice (Hanzi to Indonesian) -->
+        <div id="menu3" class="exercise-section">
+            <div class="exercise-header">
+                <h2 class="exercise-title">❓ Hanzi Challenge</h2>
+                <p>What does this Chinese word mean?</p>
+            </div>
+            
+            <div class="score-display" id="mc3-score">Score: 0</div>
+            
+            <div class="mc-container">
+                <div class="question" id="mc3-question">再</div>
+                <div class="options" id="mc3-options">
+                    <!-- Options will be inserted by JS -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="submit-mc3">Submit Answer</button>
+                <button class="btn" id="next-mc3">Next Question →</button>
+            </div>
+            
+            <div class="progress" id="mc3-progress">Question 1 of 10</div>
+            <div class="feedback" id="mc3-feedback"></div>
+            <div class="final-score hidden" id="mc3-final-score"></div>
+        </div>
+        
+        <!-- Menu 4: Typing (Indonesian to Hanzi) -->
+        <div id="menu4" class="exercise-section">
+            <div class="exercise-header">
+                <h2 class="exercise-title">⌨️ Type the Hanzi</h2>
+                <p>Type the Chinese characters for this meaning</p>
+            </div>
+            
+            <div class="score-display" id="mc4-score">Score: 0</div>
+            
+            <div class="typing-container">
+                <div class="typing-question" id="mc4-question">lagi</div>
+                <input type="text" id="hanzi-input" placeholder="Type the Hanzi here..." autocomplete="off">
+                <div class="feedback" id="mc4-feedback"></div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="submit-mc4">Submit Answer</button>
+                <button class="btn" id="next-mc4">Next Question →</button>
+            </div>
+            
+            <div class="progress" id="mc4-progress">Question 1 of 10</div>
+            <div class="final-score hidden" id="mc4-final-score"></div>
+        </div>
+        
+        <!-- Menu 5: Cloze Passage -->
+        <div id="menu5" class="exercise-section">
+            <div class="exercise-header">
+                <h2 class="exercise-title">📖 Story Builder</h2>
+                <p>Complete the story with the right words</p>
+            </div>
+            
+            <div class="score-display" id="cloze-score">Score: 0</div>
+            
+            <div class="cloze-container">
+                <div class="cloze-text" id="cloze-text">
+                    Tolong <span class="cloze-blank" data-index="0"></span> saya pergi ke toko.<br>
+                    <span class="cloze-blank" data-index="1"></span> saya tahu alamatnya.<br>
+                    Tunggu sebentar, saya akan <span class="cloze-blank" data-index="2"></span> informasi ini kepada teman.<br>
+                    Saya harus <span class="cloze-blank" data-index="3"></span> bus sampai jam 8.<br>
+                    Di mana saya bisa <span class="cloze-blank" data-index="4"></span> kunci yang hilang?<br>
+                    Ada banyak <span class="cloze-blank" data-index="5"></span> yang harus saya selesaikan hari ini.<br>
+                    <span class="cloze-blank" data-index="6"></span> di restoran itu sangat ramah.<br>
+                    Warna bajunya <span class="cloze-blank" data-index="7"></span>, tapi saya suka yang <span class="cloze-blank" data-index="8"></span>.<br>
+                    Harga barang di toko itu terlalu <span class="cloze-blank" data-index="9"></span>.
+                </div>
+                
+                <div class="word-bank" id="word-bank">
+                    <!-- Words will be inserted by JS -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-accent" id="check-cloze">Check Answers</button>
+                <button class="btn" id="reset-cloze">↺ Reset</button>
+            </div>
+            
+            <div class="feedback" id="cloze-feedback"></div>
+            <div class="final-score hidden" id="cloze-final-score"></div>
+        </div>
+        
+        <!-- Menu 6: Listening Practice -->
+        <div id="menu6" class="exercise-section">
+            <div class="exercise-header">
+                <h2 class="exercise-title">🎧 Listening Fun</h2>
+                <p>Listen to the word and choose its meaning</p>
+            </div>
+            
+            <div class="score-display" id="audio-score">Score: 0</div>
+            
+            <div class="audio-container">
+                <button class="audio-btn" id="play-btn">🔊</button>
+                <div class="word-display" id="audio-word">[ Listen carefully ]</div>
+                <div class="options" id="audio-options">
+                    <!-- Options will be inserted by JS -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="submit-audio">Submit Answer</button>
+                <button class="btn" id="next-audio">Next Word →</button>
+            </div>
+            
+            <div class="progress" id="audio-progress">Word 1 of 10</div>
+            <div class="feedback" id="audio-feedback"></div>
+            <div class="final-score hidden" id="audio-final-score"></div>
+        </div>
+    </div>
+
+    <script>
+        // Updated HSK2 Vocabulary for BAB 8
+        const vocabulary = [
+            { hanzi: "再", pinyin: "zài", meaning: "lagi" },
+            { hanzi: "让", pinyin: "ràng", meaning: "membiarkan" },
+            { hanzi: "告诉", pinyin: "gàosu", meaning: "memberi tahu" },
+            { hanzi: "等", pinyin: "děng", meaning: "menunggu" },
+            { hanzi: "找", pinyin: "zhǎo", meaning: "mencari" },
+            { hanzi: "事情", pinyin: "shìqing", meaning: "urusan" },
+            { hanzi: "服务员", pinyin: "fúwùyuán", meaning: "pelayan" },
+            { hanzi: "白", pinyin: "bái", meaning: "putih" },
+            { hanzi: "黑", pinyin: "hēi", meaning: "hitam" },
+            { hanzi: "贵", pinyin: "guì", meaning: "mahal" }
+        ];
+
+        // Single characters for tracing (from vocabulary words)
+        const traceCharacters = [
+            { char: "再", pinyin: "zài", meaning: "again" },
+            { char: "让", pinyin: "ràng", meaning: "let" },
+            { char: "告", pinyin: "gào", meaning: "tell" },
+            { char: "诉", pinyin: "sù", meaning: "tell" },
+            { char: "等", pinyin: "děng", meaning: "wait" },
+            { char: "找", pinyin: "zhǎo", meaning: "look for" },
+            { char: "事", pinyin: "shì", meaning: "matter" },
+            { char: "情", pinyin: "qíng", meaning: "feeling" },
+            { char: "服", pinyin: "fú", meaning: "serve" },
+            { char: "务", pinyin: "wù", meaning: "duty" },
+            { char: "员", pinyin: "yuán", meaning: "member" },
+            { char: "白", pinyin: "bái", meaning: "white" },
+            { char: "黑", pinyin: "hēi", meaning: "black" },
+            { char: "贵", pinyin: "guì", meaning: "expensive" }
+        ];
+
+        // Cloze passage words (all vocabulary words used)
+        const clozeWords = [
+            "让", "再", "告诉", "等", "找", "事情", "服务员", "putih", "hitam", "mahal"
+        ];
+        const clozeBlankIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        
+        // Game state
+        let currentMenu = 0;
+        let currentTraceIndex = 0;
+        let writer = null;
+        let dragSrcEl = null;
+        let matchScore = 0;
+        let mc3Score = 0;
+        let mc4Score = 0;
+        let clozeScore = 0;
+        let audioScore = 0;
+        let currentMC3Index = 0;
+        let currentMC4Index = 0;
+        let currentAudioIndex = 0;
+        let audioCorrectAnswer = "";
+        let droppedItems = {};
+        let clozeAnswers = {};
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            setupEventListeners();
+            initHanziWriter();
+        });
+        
+        function setupEventListeners() {
+            // Menu navigation
+            document.querySelectorAll('.menu-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const menuId = btn.getAttribute('data-menu');
+                    showMenu(menuId);
+                });
+            });
+            
+            document.getElementById('back-btn').addEventListener('click', () => {
+                showMenu(0);
+            });
+            
+            // Menu 1: Tracing
+            document.getElementById('reset-trace').addEventListener('click', resetTracing);
+            document.getElementById('next-trace').addEventListener('click', nextTraceCharacter);
+            
+            // Menu 2: Matching
+            document.getElementById('check-matching').addEventListener('click', checkMatching);
+            document.getElementById('reset-matching').addEventListener('click', resetMatching);
+            
+            // Menu 3: Multiple Choice (Hanzi to Indonesian)
+            document.getElementById('submit-mc3').addEventListener('click', submitMC3Answer);
+            document.getElementById('next-mc3').addEventListener('click', nextMC3Question);
+            
+            // Menu 4: Typing (Indonesian to Hanzi)
+            document.getElementById('submit-mc4').addEventListener('click', submitMC4Answer);
+            document.getElementById('next-mc4').addEventListener('click', nextMC4Question);
+            document.getElementById('hanzi-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') submitMC4Answer();
+            });
+            
+            // Menu 5: Cloze
+            document.getElementById('check-cloze').addEventListener('click', checkCloze);
+            document.getElementById('reset-cloze').addEventListener('click', resetCloze);
+            
+            // Menu 6: Audio
+            document.getElementById('play-btn').addEventListener('click', playAudio);
+            document.getElementById('submit-audio').addEventListener('click', submitAudioAnswer);
+            document.getElementById('next-audio').addEventListener('click', nextAudioWord);
+            
+            // Drag and drop setup
+            setupDragAndDrop();
+        }
+        
+        function showMenu(menuId) {
+            // Hide all sections
+            document.querySelectorAll('.exercise-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.querySelectorAll('.score-display').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('.final-score').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Reset scores
+            matchScore = 0;
+            mc3Score = 0;
+            mc4Score = 0;
+            clozeScore = 0;
+            audioScore = 0;
+            updateScoreDisplay();
+            
+            // Show/hide back button
+            const backBtn = document.getElementById('back-btn');
+            if (menuId == 0) {
+                document.getElementById('main-menu').style.display = 'block';
+                backBtn.classList.add('hidden');
+                currentMenu = 0;
+            } else {
+                document.getElementById('main-menu').style.display = 'none';
+                document.getElementById(`menu${menuId}`).style.display = 'block';
+                backBtn.classList.remove('hidden');
+                currentMenu = parseInt(menuId);
+                
+                // Show score display for relevant menus
+                if (menuId >= 2 && menuId <= 6) {
+                    document.getElementById(`${['', '', 'match', 'mc3', 'mc4', 'cloze', 'audio'][menuId]}-score`).classList.remove('hidden');
+                }
+                
+                // Initialize menus
+                switch(menuId) {
+                    case '1':
+                        currentTraceIndex = 0;
+                        loadTraceCharacter();
+                        break;
+                    case '2':
+                        initMatching();
+                        break;
+                    case '3':
+                        currentMC3Index = 0;
+                        loadMC3Question();
+                        break;
+                    case '4':
+                        currentMC4Index = 0;
+                        loadMC4Question();
+                        break;
+                    case '5':
+                        initCloze();
+                        break;
+                    case '6':
+                        currentAudioIndex = 0;
+                        loadAudioWord();
+                        break;
+                }
+            }
+        }
+        
+        // Menu 1: Hanzi Tracing with HanziWriter
+        function initHanziWriter() {
+            writer = HanziWriter.create('writer-target', '再', {
+                width: 400,
+                height: 400,
+                padding: 5,
+                strokeAnimationSpeed: 1.5,
+                strokeFadeDuration: 500,
+                strokeHighlightSpeed: 1.5,
+                strokeHighlightDuration: 2000,
+                charDataLoader: (char, onLoad) => {
+                    fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.0/${char}.json`)
+                        .then(response => response.json())
+                        .then(data => onLoad(data))
+                        .catch(error => console.error('Error loading character ', error));
+                }
+            });
+            
+            loadTraceCharacter();
+        }
+        
+        function loadTraceCharacter() {
+            const charData = traceCharacters[currentTraceIndex];
+            document.getElementById('current-trace-character').textContent = charData.char;
+            document.getElementById('current-pinyin').textContent = charData.pinyin;
+            document.getElementById('current-meaning').textContent = charData.meaning;
+            document.getElementById('trace-progress').textContent = `Character ${currentTraceIndex + 1} of ${traceCharacters.length}`;
+            
+            writer.setCharacter(charData.char, () => {
+                writer.showCharacter();
+                setTimeout(() => {
+                    writer.quiz();
+                }, 1000);
+            });
+        }
+        
+        function resetTracing() {
+            writer.cancelQuiz();
+            writer.showCharacter();
+            setTimeout(() => {
+                writer.quiz();
+            }, 500);
+        }
+        
+        function nextTraceCharacter() {
+            currentTraceIndex = (currentTraceIndex + 1) % traceCharacters.length;
+            loadTraceCharacter();
+        }
+        
+        // Menu 2: Drag and Drop Matching
+        function initMatching() {
+            const hanziBank = document.getElementById('hanzi-bank');
+            const meaningTargets = document.getElementById('meaning-targets');
+            hanziBank.innerHTML = '';
+            meaningTargets.innerHTML = '';
+            droppedItems = {};
+            
+            // Shuffle vocabulary
+            const shuffledVocab = [...vocabulary].sort(() => Math.random() - 0.5);
+            
+            // Create Hanzi items (draggable)
+            shuffledVocab.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'draggable';
+                div.draggable = true;
+                div.dataset.index = index;
+                div.dataset.hanzi = item.hanzi;
+                div.innerHTML = `<span class="hanzi-char">${item.hanzi}</span><br><small class="pinyin-small">${item.pinyin}</small>`;
+                hanziBank.appendChild(div);
+            });
+            
+            // Create meaning drop zones
+            shuffledVocab.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'dropzone';
+                div.dataset.index = index;
+                div.dataset.meaning = item.meaning;
+                div.textContent = item.meaning;
+                meaningTargets.appendChild(div);
+            });
+            
+            document.getElementById('matching-feedback').textContent = '';
+            matchScore = 0;
+            updateScore('match', matchScore);
+            
+            // Reinitialize drag and drop
+            setupDragAndDrop();
+        }
+        
+        function setupDragAndDrop() {
+            const draggables = document.querySelectorAll('.draggable');
+            const dropzones = document.querySelectorAll('.dropzone');
+            
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', () => {
+                    dragSrcEl = draggable;
+                    setTimeout(() => draggable.classList.add('dragging'), 0);
+                });
+                
+                draggable.addEventListener('dragend', () => {
+                    draggable.classList.remove('dragging');
+                });
+            });
+            
+            dropzones.forEach(dropzone => {
+                dropzone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    dropzone.classList.add('drag-over');
+                });
+                
+                dropzone.addEventListener('dragleave', () => {
+                    dropzone.classList.remove('drag-over');
+                });
+                
+                dropzone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    dropzone.classList.remove('drag-over');
+                    
+                    const draggedIndex = dragSrcEl.dataset.index;
+                    const targetIndex = dropzone.dataset.index;
+                    
+                    // Check if this dropzone already has an item
+                    if (droppedItems[targetIndex]) {
+                        // Return previous item to bank
+                        const previousItem = droppedItems[targetIndex];
+                        document.getElementById('hanzi-bank').appendChild(previousItem);
+                        previousItem.style.removeProperty('display');
+                        delete droppedItems[targetIndex];
+                    }
+                    
+                    // Move item to dropzone
+                    dropzone.innerHTML = dragSrcEl.innerHTML;
+                    dropzone.classList.add('filled');
+                    
+                    // Store reference
+                    droppedItems[targetIndex] = dragSrcEl;
+                    
+                    // Hide original item
+                    dragSrcEl.style.display = 'none';
+                });
+            });
+        }
+        
+        function checkMatching() {
+            let correctCount = 0;
+            const feedback = document.getElementById('matching-feedback');
+            const dropzones = document.querySelectorAll('.dropzone');
+            
+            dropzones.forEach(dropzone => {
+                const targetIndex = dropzone.dataset.index;
+                const droppedItem = droppedItems[targetIndex];
+                
+                if (droppedItem) {
+                    const hanzi = droppedItem.dataset.hanzi;
+                    const correctMeaning = vocabulary.find(v => v.hanzi === hanzi).meaning;
+                    const isCorrect = correctMeaning === dropzone.dataset.meaning;
+                    
+                    if (isCorrect) {
+                        correctCount++;
+                        dropzone.classList.add('correct');
+                    } else {
+                        dropzone.classList.add('incorrect');
+                    }
+                }
+            });
+            
+            matchScore = correctCount * 10;
+            updateScore('match', matchScore);
+            
+            // Show final score
+            const finalScoreEl = document.getElementById('match-final-score');
+            finalScoreEl.textContent = `Final Score: ${matchScore}/${vocabulary.length * 10}`;
+            finalScoreEl.classList.remove('hidden');
+            
+            // Show stars
+            const stars = '⭐'.repeat(Math.floor(matchScore / (vocabulary.length * 10) * 5));
+            finalScoreEl.innerHTML += `<div class="stars">${stars}</div>`;
+            
+            document.getElementById('check-matching').disabled = true;
+        }
+        
+        function resetMatching() {
+            initMatching();
+            document.getElementById('match-final-score').classList.add('hidden');
+            document.getElementById('check-matching').disabled = false;
+        }
+        
+        // Menu 3: Multiple Choice (Hanzi to Indonesian)
+        function loadMC3Question() {
+            const questionEl = document.getElementById('mc3-question');
+            const optionsEl = document.getElementById('mc3-options');
+            const feedbackEl = document.getElementById('mc3-feedback');
+            const progressEl = document.getElementById('mc3-progress');
+            
+            // Clear previous
+            optionsEl.innerHTML = '';
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'feedback';
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Get current question
+            const currentIndex = currentMC3Index % vocabulary.length;
+            const currentWord = vocabulary[currentIndex];
+            
+            // Set question
+            questionEl.textContent = currentWord.hanzi;
+            questionEl.dataset.correct = currentWord.meaning;
+            
+            // Create options (current word + 3 random others)
+            let options = [currentWord];
+            const otherWords = vocabulary.filter(w => w.hanzi !== currentWord.hanzi);
+            while (options.length < 4 && otherWords.length > 0) {
+                const randomIndex = Math.floor(Math.random() * otherWords.length);
+                options.push(otherWords.splice(randomIndex, 1)[0]);
+            }
+            options = options.sort(() => Math.random() - 0.5);
+            
+            // Create option elements
+            options.forEach(option => {
+                const div = document.createElement('div');
+                div.className = 'option indonesian';
+                div.textContent = option.meaning;
+                div.addEventListener('click', () => selectMC3Option(div));
+                optionsEl.appendChild(div);
+            });
+            
+            // Update progress
+            progressEl.textContent = `Question ${currentMC3Index + 1} of ${vocabulary.length}`;
+        }
+        
+        function selectMC3Option(option) {
+            // Deselect previous
+            document.querySelectorAll('#mc3-options .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            option.classList.add('selected');
+        }
+        
+        function submitMC3Answer() {
+            const selectedOption = document.querySelector('#mc3-options .option.selected');
+            const correctAnswer = document.getElementById('mc3-question').dataset.correct;
+            const feedbackEl = document.getElementById('mc3-feedback');
+            
+            if (!selectedOption) {
+                feedbackEl.textContent = "Please select an answer!";
+                feedbackEl.className = 'feedback error';
+                return;
+            }
+            
+            const isCorrect = selectedOption.textContent === correctAnswer;
+            
+            if (isCorrect) {
+                selectedOption.classList.add('correct');
+                mc3Score += 10;
+                updateScore('mc3', mc3Score);
+                feedbackEl.textContent = "✅ Correct! Great job!";
+                feedbackEl.className = 'feedback success';
+            } else {
+                selectedOption.classList.add('incorrect');
+                // Find and highlight correct answer
+                document.querySelectorAll('#mc3-options .option').forEach(opt => {
+                    if (opt.textContent === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                });
+                feedbackEl.textContent = `❌ Incorrect! The correct answer is "${correctAnswer}"`;
+                feedbackEl.className = 'feedback error';
+            }
+            
+            // Disable options after submission
+            document.querySelectorAll('#mc3-options .option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Check if last question
+            if (currentMC3Index === vocabulary.length - 1) {
+                showFinalScore('mc3', mc3Score);
+            }
+        }
+        
+        function nextMC3Question() {
+            if (currentMC3Index < vocabulary.length - 1) {
+                currentMC3Index++;
+                loadMC3Question();
+                document.getElementById('mc3-feedback').textContent = '';
+            } else {
+                showFinalScore('mc3', mc3Score);
+            }
+        }
+        
+        function showFinalScore(menu, score) {
+            const finalScoreEl = document.getElementById(`${menu}-final-score`);
+            finalScoreEl.textContent = `Final Score: ${score}/${vocabulary.length * 10}`;
+            finalScoreEl.classList.remove('hidden');
+            
+            // Show stars
+            const stars = '⭐'.repeat(Math.floor(score / (vocabulary.length * 10) * 5));
+            finalScoreEl.innerHTML += `<div class="stars">${stars}</div>`;
+            
+            // Hide next button
+            document.getElementById(`next-${menu}`).classList.add('hidden');
+        }
+        
+        // Menu 4: Typing (Indonesian to Hanzi)
+        function loadMC4Question() {
+            const questionEl = document.getElementById('mc4-question');
+            const inputEl = document.getElementById('hanzi-input');
+            const feedbackEl = document.getElementById('mc4-feedback');
+            const progressEl = document.getElementById('mc4-progress');
+            
+            // Clear previous
+            inputEl.value = '';
+            inputEl.focus();
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'feedback';
+            
+            // Get current question
+            const currentIndex = currentMC4Index % vocabulary.length;
+            const currentWord = vocabulary[currentIndex];
+            
+            // Set question
+            questionEl.textContent = currentWord.meaning;
+            questionEl.dataset.correct = currentWord.hanzi;
+            
+            // Update progress
+            progressEl.textContent = `Question ${currentMC4Index + 1} of ${vocabulary.length}`;
+        }
+        
+        function submitMC4Answer() {
+            const inputEl = document.getElementById('hanzi-input');
+            const correctAnswer = document.getElementById('mc4-question').dataset.correct;
+            const feedbackEl = document.getElementById('mc4-feedback');
+            const userInput = inputEl.value.trim();
+            
+            if (!userInput) {
+                feedbackEl.textContent = "Please type an answer!";
+                feedbackEl.className = 'feedback error';
+                return;
+            }
+            
+            const isCorrect = userInput === correctAnswer;
+            
+            if (isCorrect) {
+                mc4Score += 10;
+                updateScore('mc4', mc4Score);
+                feedbackEl.textContent = "✅ Correct! Perfect!";
+                feedbackEl.className = 'feedback success';
+            } else {
+                feedbackEl.textContent = `❌ Incorrect! The correct answer is "${correctAnswer}"`;
+                feedbackEl.className = 'feedback error';
+            }
+            
+            // Disable input after submission
+            inputEl.disabled = true;
+            
+            // Check if last question
+            if (currentMC4Index === vocabulary.length - 1) {
+                showFinalScore('mc4', mc4Score);
+            }
+        }
+        
+        function nextMC4Question() {
+            if (currentMC4Index < vocabulary.length - 1) {
+                currentMC4Index++;
+                loadMC4Question();
+                document.getElementById('hanzi-input').disabled = false;
+                document.getElementById('mc4-feedback').textContent = '';
+            } else {
+                showFinalScore('mc4', mc4Score);
+            }
+        }
+        
+        // Menu 5: Cloze Passage
+        function initCloze() {
+            const wordBank = document.getElementById('word-bank');
+            wordBank.innerHTML = '';
+            clozeAnswers = {};
+            
+            // Create word bank with duplicates handled
+            const wordCounts = {};
+            clozeWords.forEach(word => {
+                wordCounts[word] = (wordCounts[word] || 0) + 1;
+            });
+            
+            // Create unique word bank items with counts
+            const uniqueWords = [...new Set(clozeWords)];
+            const shuffledWords = [...uniqueWords].sort(() => Math.random() - 0.5);
+            
+            shuffledWords.forEach(word => {
+                const count = wordCounts[word];
+                const div = document.createElement('div');
+                div.className = 'bank-word';
+                div.draggable = true;
+                div.dataset.word = word;
+                div.innerHTML = `${word}<br><small>${getIndonesianMeaning(word)}</small>`;
+                
+                if (count > 1) {
+                    const countSpan = document.createElement('span');
+                    countSpan.className = 'word-count';
+                    countSpan.textContent = `x${count}`;
+                    div.appendChild(countSpan);
+                }
+                
+                wordBank.appendChild(div);
+            });
+            
+            // Clear blanks
+            document.querySelectorAll('.cloze-blank').forEach(blank => {
+                blank.textContent = '';
+                blank.classList.remove('correct', 'incorrect');
+                blank.style.backgroundColor = '';
+            });
+            
+            clozeScore = 0;
+            updateScore('cloze', clozeScore);
+            document.getElementById('cloze-feedback').textContent = '';
+            document.getElementById('cloze-final-score').classList.add('hidden');
+            
+            // Reinitialize drag and drop for cloze
+            setupClozeDragAndDrop();
+        }
+        
+        function getIndonesianMeaning(hanzi) {
+            const word = vocabulary.find(v => v.hanzi === hanzi);
+            return word ? word.meaning : '';
+        }
+        
+        function setupClozeDragAndDrop() {
+            const draggables = document.querySelectorAll('.bank-word');
+            const dropzones = document.querySelectorAll('.cloze-blank');
+            
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', () => {
+                    dragSrcEl = draggable;
+                    setTimeout(() => draggable.classList.add('dragging'), 0);
+                });
+                
+                draggable.addEventListener('dragend', () => {
+                    draggable.classList.remove('dragging');
+                });
+            });
+            
+            dropzones.forEach(dropzone => {
+                dropzone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    dropzone.classList.add('highlight');
+                });
+                
+                dropzone.addEventListener('dragleave', () => {
+                    dropzone.classList.remove('highlight');
+                });
+                
+                dropzone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    dropzone.classList.remove('highlight');
+                    
+                    const word = dragSrcEl.dataset.word;
+                    const blankIndex = dropzone.dataset.index;
+                    
+                    // Store answer
+                    clozeAnswers[blankIndex] = word;
+                    
+                    // Display word
+                    dropzone.textContent = word;
+                    dropzone.dataset.word = word;
+                    
+                    // Update word count
+                    const countEl = dragSrcEl.querySelector('.word-count');
+                    if (countEl) {
+                        let count = parseInt(countEl.textContent.substring(1));
+                        count--;
+                        if (count <= 0) {
+                            dragSrcEl.style.display = 'none';
+                        } else {
+                            countEl.textContent = `x${count}`;
+                        }
+                    } else {
+                        dragSrcEl.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        function checkCloze() {
+            let correctCount = 0;
+            const feedbackEl = document.getElementById('cloze-feedback');
+            
+            clozeBlankIndices.forEach(index => {
+                const blank = document.querySelector(`.cloze-blank[data-index="${index}"]`);
+                const userAnswer = clozeAnswers[index] || '';
+                const correctAnswer = clozeWords[index];
+                
+                if (userAnswer === correctAnswer) {
+                    blank.classList.add('correct');
+                    correctCount++;
+                } else {
+                    blank.classList.add('incorrect');
+                    blank.title = `Correct: ${correctAnswer}`;
+                }
+            });
+            
+            clozeScore = correctCount * 10;
+            updateScore('cloze', clozeScore);
+            
+            // Show final score
+            showFinalScore('cloze', clozeScore);
+        }
+        
+        function resetCloze() {
+            initCloze();
+            document.getElementById('cloze-final-score').classList.add('hidden');
+        }
+        
+        // Menu 6: Listening Practice
+        function loadAudioWord() {
+            const wordEl = document.getElementById('audio-word');
+            const optionsEl = document.getElementById('audio-options');
+            const feedbackEl = document.getElementById('audio-feedback');
+            const progressEl = document.getElementById('audio-progress');
+            
+            // Clear previous
+            optionsEl.innerHTML = '';
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'feedback';
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Get current word
+            const currentIndex = currentAudioIndex % vocabulary.length;
+            const currentWord = vocabulary[currentIndex];
+            audioCorrectAnswer = currentWord.meaning;
+            
+            // Set display
+            wordEl.textContent = "🔊 Listen to the word";
+            wordEl.dataset.hanzi = currentWord.hanzi;
+            
+            // Create options (6 options)
+            let options = [currentWord];
+            const otherWords = vocabulary.filter(w => w.hanzi !== currentWord.hanzi);
+            while (options.length < 6 && otherWords.length > 0) {
+                const randomIndex = Math.floor(Math.random() * otherWords.length);
+                options.push(otherWords.splice(randomIndex, 1)[0]);
+            }
+            options = options.sort(() => Math.random() - 0.5);
+            
+            // Create option elements
+            options.forEach(option => {
+                const div = document.createElement('div');
+                div.className = 'option indonesian';
+                div.textContent = option.meaning;
+                div.addEventListener('click', () => selectAudioOption(div));
+                optionsEl.appendChild(div);
+            });
+            
+            // Update progress
+            progressEl.textContent = `Word ${currentAudioIndex + 1} of ${vocabulary.length}`;
+        }
+        
+        function playAudio() {
+            const hanzi = document.getElementById('audio-word').dataset.hanzi;
+            
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create speech utterance
+                const utterance = new SpeechSynthesisUtterance(hanzi);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.9;
+                utterance.pitch = 0.8;
+                
+                // Speak
+                speechSynthesis.speak(utterance);
+            } else {
+                const feedback = document.getElementById('audio-feedback');
+                feedback.textContent = "🔊 Speech synthesis not supported in this browser";
+                feedback.className = "feedback error";
+            }
+        }
+        
+        function selectAudioOption(option) {
+            // Deselect previous
+            document.querySelectorAll('#audio-options .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            option.classList.add('selected');
+        }
+        
+        function submitAudioAnswer() {
+            const selectedOption = document.querySelector('#audio-options .option.selected');
+            const feedbackEl = document.getElementById('audio-feedback');
+            
+            if (!selectedOption) {
+                feedbackEl.textContent = "Please select an answer!";
+                feedbackEl.className = 'feedback error';
+                return;
+            }
+            
+            const isCorrect = selectedOption.textContent === audioCorrectAnswer;
+            
+            if (isCorrect) {
+                selectedOption.classList.add('correct');
+                audioScore += 10;
+                updateScore('audio', audioScore);
+                feedbackEl.textContent = "✅ Correct! Well done!";
+                feedbackEl.className = 'feedback success';
+            } else {
+                selectedOption.classList.add('incorrect');
+                audioScore = Math.max(0, audioScore - 10); // Minus 10 for wrong answer
+                updateScore('audio', audioScore);
+                // Find and highlight correct answer
+                document.querySelectorAll('#audio-options .option').forEach(opt => {
+                    if (opt.textContent === audioCorrectAnswer) {
+                        opt.classList.add('correct');
+                    }
+                });
+                feedbackEl.textContent = `❌ Incorrect! The correct answer is "${audioCorrectAnswer}"`;
+                feedbackEl.className = 'feedback error';
+            }
+            
+            // Disable options after submission
+            document.querySelectorAll('#audio-options .option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Check if last question
+            if (currentAudioIndex === vocabulary.length - 1) {
+                showFinalScore('audio', audioScore);
+            }
+        }
+        
+        function nextAudioWord() {
+            if (currentAudioIndex < vocabulary.length - 1) {
+                currentAudioIndex++;
+                loadAudioWord();
+                document.getElementById('audio-feedback').textContent = '';
+            } else {
+                showFinalScore('audio', audioScore);
+            }
+        }
+        
+        // Utility functions
+        function updateScore(menu, score) {
+            document.getElementById(`${menu}-score`).textContent = `Score: ${score}`;
+        }
+        
+        function updateScoreDisplay() {
+            // This would update all score displays if needed
+        }
+    </script>
+</body>
+</html>
+
